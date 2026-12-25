@@ -12,8 +12,10 @@ import './AuthForm.css'
 function resolveAuthError(err, t) {
   if (err?.code === 'name') return t('auth.error.name')
   const msg = String(err?.message || '')
-  // No HTTP status + fetch-shaped message = server asleep / offline / aborted
-  if (err?.status === undefined && /fetch|network|aborted|timeout|load failed/i.test(msg))
+  // No HTTP status + fetch-shaped message = server asleep / offline / aborted.
+  // 502-504 come from the host in front of a stopped server: same advice.
+  if ((err?.status === undefined && /fetch|network|aborted|timeout|load failed/i.test(msg)) ||
+      [502, 503, 504].includes(err?.status))
     return t('auth.error.network')
   const known = [
     [/invalid credentials/i, 'auth.error.invalid'],

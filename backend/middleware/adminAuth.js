@@ -8,18 +8,10 @@ module.exports = function adminAuth(req, res, next) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 
-  // Timing-safe comparison — prevents timing side-channel attacks
-  // Pad both buffers to the same length first
-  const maxLen = Math.max(token.length, expected.length);
-  const tokBuf = Buffer.alloc(maxLen);
-  const expBuf = Buffer.alloc(maxLen);
-  Buffer.from(token).copy(tokBuf);
-  Buffer.from(expected).copy(expBuf);
-
-  const lengthMatch = token.length === expected.length;
-  const valueMatch  = crypto.timingSafeEqual(tokBuf, expBuf);
-
-  if (!lengthMatch || !valueMatch) {
+  // Timing-safe comparison of fixed-length digests: works for any length and any
+  // alphabet (comparing by character count cut multi-byte passwords short).
+  const digest = (value) => crypto.createHash('sha256').update(value).digest();
+  if (!crypto.timingSafeEqual(digest(token), digest(expected))) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 

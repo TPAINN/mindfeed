@@ -22,6 +22,7 @@ async function askModel(prompt) {
   if (!aiEnabled()) throw new Error('GEMINI_API_KEY not set')
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
     method: 'POST',
+    signal: AbortSignal.timeout(60000),
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
@@ -34,9 +35,14 @@ async function askModel(prompt) {
   return parseModelJSON(text)
 }
 
+// The id goes into a request to PubMed, so only plain digits are accepted.
+const isPmid = (value) => /^\d{1,10}$/.test(String(value ?? ''))
+
 async function fetchPubMedAbstract(pmid) {
+  if (!isPmid(pmid)) throw new Error('Invalid PMID')
   const url = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${pmid}&retmode=xml&rettype=abstract`
-  const res = await fetch(url)
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000) })
+  if (!res.ok) throw new Error(`PubMed HTTP ${res.status}`)
   const xml = await res.text()
   const abstractMatch = xml.match(/<AbstractText[^>]*>([\s\S]*?)<\/AbstractText>/)
   const titleMatch = xml.match(/<ArticleTitle>([\s\S]*?)<\/ArticleTitle>/)
@@ -173,4 +179,4 @@ async function createCardFromContent(raw) {
   return card
 }
 
-module.exports = { aiEnabled, createCardFromPubMed, fetchPubMedAbstract, simplify, createCardFromContent }
+module.exports = { aiEnabled, isPmid, createCardFromPubMed, fetchPubMedAbstract, simplify, createCardFromContent }

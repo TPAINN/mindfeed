@@ -74,7 +74,7 @@ export default function Landing() {
             <Illustration variant={story.art} />
             <div className="editorial-story-copy"><div className="editorial-story-meta"><span>{story.topic[l]}</span><span>{copy('Θεματική συλλογή', 'Topic preview')}</span></div><h2>{story.title[l]}</h2><p>{story.body[l]}</p><a href={story.url} target="_blank" rel="noopener noreferrer">{story.source}<Icon name="external" size={14} /></a></div>
           </article>
-          <div className="editorial-preview-controls"><span>{copy('Ακολούθησε την περιέργειά σου', 'Follow your curiosity')}</span><div>{stories.map((s, i) => <button key={s.art} aria-label={s.topic[l]} aria-pressed={selected === i} onClick={() => setSelected(i)}>{i + 1}</button>)}</div></div>
+          <div className="editorial-preview-controls"><span>{copy('Ακολούθησε την περιέργειά σου', 'Follow your curiosity')}</span><div>{stories.map((s, i) => <button key={s.art} aria-label={`${i + 1}. ${s.topic[l]}`} aria-pressed={selected === i} onClick={() => setSelected(i)}>{i + 1}</button>)}</div></div>
         </div>
       </section>
       <div className="editorial-topics" aria-label={copy('Θεματικές', 'Topics')}>{(l === 0 ? ['Επιστήμη', 'Ψυχολογία', 'Φύση', 'Φιλοσοφία', 'Ιστορία', 'Διάστημα'] : ['Science', 'Psychology', 'Nature', 'Philosophy', 'History', 'Space']).map(topic => <span key={topic}>{topic}</span>)}</div>

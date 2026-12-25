@@ -18,7 +18,7 @@ Every morning you get **10 knowledge cards** - science, psychology, philosophy, 
 | 🧬 **18 knowledge categories** | Science, psychology, nature, philosophy, and more |
 | 🇬🇷 / 🇬🇧 **Bilingual** | Greek-first, full English support |
 | 🔖 **Bookmarks** | Save cards to revisit later |
-| 🤖 **AI simplification** | PubMed papers → readable cards via Claude |
+| 🤖 **AI simplification** | PubMed papers → readable cards via Gemini |
 | 📱 **PWA** | Install like a native app on iOS/Android |
 | 🌙 **Low Cortisol UX** | No likes, no share counts, no streak pressure |
 
@@ -80,7 +80,7 @@ mindfeed/
 | **Frontend** | React 19, Vite 8, Framer Motion, PWA |
 | **Backend** | Node.js, Express |
 | **Database** | MongoDB + Mongoose |
-| **AI Layer** | Claude Sonnet 4.6 (Anthropic) |
+| **AI Layer** | Gemini 2.5 Flash (Google, free tier) |
 | **Auth** | JWT + bcryptjs |
 | **Hosting** | Render (free tier) |
 | **Content APIs** | PubMed, arXiv, NASA, OpenLibrary, Wikipedia |
@@ -91,9 +91,9 @@ mindfeed/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+
 - MongoDB URI (local or [MongoDB Atlas](https://mongodb.com/atlas) free tier)
-- Anthropic API key (for the AI pipeline)
+- Gemini API key (for the AI pipeline, free from [Google AI Studio](https://aistudio.google.com))
 
 ### 1. Clone & Install
 
@@ -152,12 +152,12 @@ Open [http://localhost:5173](http://localhost:5173)
 
 ## AI Content Pipeline
 
-MindFeed uses Claude Sonnet 4.6 to convert PubMed research papers into readable Greek knowledge cards.
+MindFeed uses Gemini 2.5 Flash to convert PubMed research papers into readable Greek knowledge cards.
 
 ```
 PubMed Abstract (EN, scientific)
         ↓
-Claude Sonnet 4.6
+Gemini 2.5 Flash
         ↓
 {
   title: "Ελκυστικός τίτλος",
@@ -242,7 +242,7 @@ Every card must have a real, verifiable source:
 
 ## Roadmap
 
-- [x] V1 - Auth, Feed, Card, Claude pipeline, PWA
+- [x] V1 - Auth, Feed, Card, AI pipeline, PWA
 - [x] V2 - Framer Motion animations, i18n (EL/EN), Bookmarks, Admin panel
 - [ ] V3 - Rich media cards (video + photos), 500+ cards, multi-API auto-discovery
 - [ ] V4 - Offline mode, push notifications, knowledge streaks

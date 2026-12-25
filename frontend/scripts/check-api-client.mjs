@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const source = (await readFile(new URL('../src/api/client.js', import.meta.url), 'utf8'))
+  .replace('import.meta.env.PROD', 'false')
   .replace('import.meta.env.VITE_API_URL', 'undefined')
 const { api } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 globalThis.localStorage = { getItem: () => null }
